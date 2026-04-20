@@ -21,9 +21,29 @@ function getTotal() {
    }
 }
 //create product
+let dataPro;
+if(localStorage.test != null) {
+    dataPro = JSON.parse(localStorage.test);
+}else{
+    dataPro = [];
+}
+submit.onclick = function() {
+    let newPro = {
+        title:title.value,
+        price:price.value,
+        taxes:taxes.value,
+        ads:ads.value,
+        discount:discount.value,
+        total:total.innerHTML,
+        count:count.value,
+        category:category.value,
+    };
 
-//clear inputs
-
-    
+    dataPro.push(newPro);
+    //save localstorage
+    localStorage.setItem('test', JSON.stringify(dataPro));
+    //clear inputs
+}
+//update
 //search
 //clean data
